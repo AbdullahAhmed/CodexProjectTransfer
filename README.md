@@ -12,7 +12,7 @@ Use it when changing computers, rebuilding a workstation, or handing a project t
 It does **not** upload your repository, copy authentication, clone hidden model state, or turn a private task into something safe to publish. Git transfer and package review remain explicit operator steps.
 
 > [!WARNING]
-> This is an independent community project, not an official OpenAI migration utility. Prefer Codex's supported host **Hand off** or **Settings > Import** flows when they fit. The offline task-index compatibility code touches version-sensitive local state and deliberately fails closed when it encounters an unknown required schema.
+> This is an independent community project, not an official OpenAI migration utility. Codex's documented [Import](https://learn.chatgpt.com/docs/import) feature brings setup and recent work from other coding agents, while [Hand off](https://learn.chatgpt.com/docs/remote-connections#hand-off-a-task-between-hosts) moves tasks between configured local, worktree, or remote-host environments. Neither is a documented general-purpose offline Codex-to-Codex migration path. This project's task-index compatibility code touches version-sensitive local state and deliberately fails closed when it encounters an unknown required schema.
 
 ## Why this exists
 
@@ -142,7 +142,7 @@ Never copy `auth.json`, OS keychain data, browser profiles, cookies, environment
 
 ## Supported versus compatibility behavior
 
-The documented, supported pieces are Git/project transfer, `CODEX_HOME`, transcript locations, skills, host handoff, and the app import flow. Manual insertion into a local SQLite task index is compatibility behavior inferred and tested against observed Desktop state; it is not a published stable import API.
+Codex documents ordinary Git/project workflows, `CODEX_HOME`, transcript locations, skills, importing from other agents, and handoff between configured execution environments. It does not document a general offline workflow for moving local Codex task history from one ordinary machine to another. Manual insertion into a local SQLite task index is compatibility behavior inferred and tested against observed Desktop state; it is not a published stable import API.
 
 Every Codex upgrade can change internal state. The helper inspects the live schema, inserts only known columns, makes a backup, uses plain `INSERT`, and refuses unknown required columns. Re-run the synthetic test suite before publishing a release against a new Codex version.
 
