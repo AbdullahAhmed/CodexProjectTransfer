@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.codex-transfer/
+*-codex-transfer/
+*.transfer-backup-*
+test-output/

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Transfer Codex Project"
+  short_description: "Move a project and Codex tasks safely"
+  default_prompt: "Use $transfer-codex-project to prepare this project and its Codex tasks for transfer to another machine."
